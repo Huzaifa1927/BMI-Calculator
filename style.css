@@ -1,0 +1,244 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* MAIN CONTAINER (2 COLUMN) */
+.container {
+  width: 850px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  display: flex;
+  gap: 25px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LEFT SIDE */
+.left {
+  flex: 1;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 24px;
+}
+
+.input-box {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 6px rgba(118, 75, 162, 0.3);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+}
+
+#result {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* RIGHT SIDE (METER) */
+.right {
+  flex: 1;
+  border-left: 2px solid #eee;
+  padding-left: 25px;
+}
+
+.right h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* METER BAR */
+.meter {
+  margin-top: 20px;
+}
+
+.bar {
+  width: 100%;
+  height: 14px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* INDICATOR (MOVING DOT/BAR) */
+#indicator {
+  height: 100%;
+  width: 0%;
+  background: red;
+  transition: 0.4s ease;
+}
+
+/* LABELS */
+.labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #555;
+}
+
+#statusText {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .right {
+    border-left: none;
+    padding-left: 0;
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+  }
+}
+
+/* ===== PRO GLASS RIGHT PANEL ===== */
+.right {
+  flex: 1;
+  border-left: 2px solid #eee;
+  padding-left: 25px;
+}
+
+/* Meter box */
+.meter-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+}
+
+/* BAR */
+.bar {
+  width: 100%;
+  height: 14px;
+  background: #eee;
+  border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: red;
+  transition: 0.6s ease;
+}
+
+/* NEEDLE */
+.needle-wrapper {
+  position: relative;
+  height: 20px;
+  margin-bottom: 10px;
+}
+
+.needle {
+  width: 4px;
+  height: 20px;
+  background: black;
+  position: absolute;
+  left: 0%;
+  transition: 0.6s ease;
+  border-radius: 5px;
+}
+
+/* labels */
+.labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-top: 6px;
+  color: #555;
+}
+
+/* STATUS CARD */
+.status-card {
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+  background: #f5f5f5;
+  transition: 0.3s;
+}
+
+/* hover effect */
+.status-card.active {
+  transform: scale(1.05);
+}
